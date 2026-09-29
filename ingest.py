@@ -1,6 +1,7 @@
 from pypdf import PdfReader
 import pdfplumber
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from sentence_transformers import SentenceTransformer
 
 def extract_table_sentences(page, page_number):
     sentences = []
@@ -28,6 +29,8 @@ splitter = RecursiveCharacterTextSplitter(
     chunk_overlap=200,
 )
 
+model = SentenceTransformer("BAAI/bge-small-en-v1.5")
+
 all_chunks = []
 
 for page_number in range(1, len(reader.pages) + 1):
@@ -44,3 +47,9 @@ for page_number in range(1, len(reader.pages) + 1):
     all_chunks.extend(table_sentences)
     
 print(len(all_chunks))
+
+texts = [chunk["text"] for chunk in all_chunks]
+embeddings = model.encode(texts, show_progress_bar=True)
+
+print(len(embeddings))
+print(len(embeddings[0]))
