@@ -16,7 +16,7 @@ def extract_table_sentences(page, page_number):
             value_before = row[3]
             if value_now and value_before:
                 sentence = f"{label}: {value_now} crore ({period_now}), {value_before} crore ({period_before})"
-                sentences.append(sentence)
+                sentences.append({"text": sentence, "page": page_number})
     return sentences
 
 
@@ -28,4 +28,6 @@ for page_number, page in enumerate(pdf.pages, start=1):
     sentences = extract_table_sentences(page, page_number)
     if sentences:
         all_table_sentences.extend(sentences)
+                
 print(len(all_table_sentences)) 
+print(all_table_sentences[0])
