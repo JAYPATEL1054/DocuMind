@@ -1,0 +1,46 @@
+from pypdf import PdfReader
+import pdfplumber
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+def extract_table_sentences(page, page_number):
+    sentences = []
+    tables = page.extract_tables()
+    for table in tables:
+        headers = table[0]
+        if len(headers) < 4 or headers[2] is None or headers[3] is None:
+            continue
+        period_now = headers[2].replace("\n", " ")
+        period_before = headers[3].replace("\n", " ")
+        for row in table[1:]:
+            label = row[0]
+            value_now = row[2]
+            value_before = row[3]
+            if value_now and value_before:
+                sentence = f"{label}: {value_now} crore ({period_now}), {value_before} crore ({period_before})"
+                sentences.append({"text": sentence, "page": page_number})
+    return sentences
+
+reader = PdfReader("data/tcs_annual_report_2025_26.pdf")
+pdf = pdfplumber.open("data/tcs_annual_report_2025_26.pdf")
+
+splitter = RecursiveCharacterTextSplitter(
+    chunk_size=1000,
+    chunk_overlap=200,
+)
+
+all_chunks = []
+
+for page_number in range(1, len(reader.pages) + 1):
+    text_page = reader.pages[page_number - 1]
+    table_page = pdf.pages[page_number - 1]
+
+    page_text = text_page.extract_text()
+    if page_text:
+        page_chunks = splitter.split_text(page_text)
+        for chunk in page_chunks:
+            all_chunks.append({"text": chunk, "page": page_number})
+
+    table_sentences = extract_table_sentences(table_page, page_number)
+    all_chunks.extend(table_sentences)
+    
+print(len(all_chunks))
