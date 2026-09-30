@@ -1,5 +1,6 @@
 from pypdf import PdfReader
 import pdfplumber
+import chromadb
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from sentence_transformers import SentenceTransformer
 
@@ -30,6 +31,8 @@ splitter = RecursiveCharacterTextSplitter(
 )
 
 model = SentenceTransformer("BAAI/bge-small-en-v1.5")
+chroma_client = chromadb.PersistentClient(path="chroma_db")
+collection = chroma_client.get_or_create_collection(name="tcs_annual_report")
 
 all_chunks = []
 
@@ -45,7 +48,7 @@ for page_number in range(1, len(reader.pages) + 1):
 
     table_sentences = extract_table_sentences(table_page, page_number)
     all_chunks.extend(table_sentences)
-    
+
 print(len(all_chunks))
 
 texts = [chunk["text"] for chunk in all_chunks]
@@ -53,3 +56,15 @@ embeddings = model.encode(texts, show_progress_bar=True)
 
 print(len(embeddings))
 print(len(embeddings[0]))
+
+ids = [str(i) for i in range(len(all_chunks))]
+metadatas = [{"page": chunk["page"]} for chunk in all_chunks]
+
+collection.add(
+    ids=ids,
+    documents=texts,
+    embeddings=embeddings.tolist(),
+    metadatas=metadatas,
+)
+
+print(collection.count())
