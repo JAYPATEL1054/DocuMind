@@ -20,9 +20,12 @@ results = collection.query(
 )
 
 chunks = results["documents"][0]
-context = "\n\n".join(chunks)
+pages = results["metadatas"][0]
 
-prompt = f"""Use the following context to answer the question. If the answer isn't in the context, say you don't know.
+labeled_chunks = [f"[Page {page['page']}] {text}" for text, page in zip(chunks, pages)]
+context = "\n\n".join(labeled_chunks)
+
+prompt = f"""Use the following context to answer the question. Each piece of context starts with its page number in brackets, like [Page 58]. When you use a fact, mention which page it came from. If the answer isn't in the context, say you don't know.
 
 Context:
 {context}
