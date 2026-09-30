@@ -5,7 +5,7 @@ model = SentenceTransformer("BAAI/bge-small-en-v1.5")
 chroma_client = chromadb.PersistentClient(path="chroma_db")
 collection = chroma_client.get_or_create_collection(name="tcs_annual_report")
 
-question = "What are TCS's main risks related to AI and technology disruption?"
+question = "What does the report say about non-current assets and unbilled revenue?"
 question_embedding = model.encode(question)
 
 results = collection.query(

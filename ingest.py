@@ -1,8 +1,14 @@
+import re
 from pypdf import PdfReader
 import pdfplumber
 import chromadb
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from sentence_transformers import SentenceTransformer
+
+
+def clean_text(text):
+    return re.sub(r'\b(?!A |I )([A-Z]) ([a-z]+)', r'\1\2', text)
+
 
 def extract_table_sentences(page, page_number):
     sentences = []
@@ -21,6 +27,7 @@ def extract_table_sentences(page, page_number):
                 sentence = f"{label}: {value_now} crore ({period_now}), {value_before} crore ({period_before})"
                 sentences.append({"text": sentence, "page": page_number})
     return sentences
+
 
 reader = PdfReader("data/tcs_annual_report_2025_26.pdf")
 pdf = pdfplumber.open("data/tcs_annual_report_2025_26.pdf")
@@ -42,6 +49,7 @@ for page_number in range(1, len(reader.pages) + 1):
 
     page_text = text_page.extract_text()
     if page_text:
+        page_text = clean_text(page_text)
         page_chunks = splitter.split_text(page_text)
         for chunk in page_chunks:
             all_chunks.append({"text": chunk, "page": page_number})
