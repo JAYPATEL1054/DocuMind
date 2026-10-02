@@ -3,9 +3,9 @@ from sentence_transformers import SentenceTransformer
 
 model = SentenceTransformer("BAAI/bge-small-en-v1.5")
 chroma_client = chromadb.PersistentClient(path="chroma_db")
-collection = chroma_client.get_or_create_collection(name="tcs_annual_report")
+collection = chroma_client.get_or_create_collection(name="financial_documents")
 
-question = "What does the report say about non-current assets and unbilled revenue?"
+question = "What was Infosys's revenue in FY2026?"
 question_embedding = model.encode(question)
 
 results = collection.query(
@@ -14,5 +14,5 @@ results = collection.query(
 )
 
 for text, metadata in zip(results["documents"][0], results["metadatas"][0]):
-    print(f"Page {metadata['page']}: {text}")
+    print(f"{metadata['company']} - Page {metadata['page']}: {text}")
     print("---")

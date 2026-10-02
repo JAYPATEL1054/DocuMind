@@ -9,18 +9,44 @@ load_dotenv()
 groq_client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 model = SentenceTransformer("BAAI/bge-small-en-v1.5")
 chroma_client = chromadb.PersistentClient(path="chroma_db")
-collection = chroma_client.get_or_create_collection(name="tcs_annual_report")
+collection = chroma_client.get_or_create_collection(name="financial_documents")
 
-question = "What was TCS's total revenue in FY2026?"
+company_names = ["TCS", "Infosys", "Reliance Industries", "HDFC Bank", "Maruti Suzuki"]
+
+def find_mentioned_companies(question, company_names):
+    mentioned = []
+    for name in company_names:
+        if name.lower() in question.lower():
+            mentioned.append(name)
+    return mentioned
+
+question = "Compare the FY2026 revenue of TCS and Infosys."
 question_embedding = model.encode(question)
 
-results = collection.query(
-    query_embeddings=[question_embedding.tolist()],
-    n_results=5,
-)
+mentioned_companies = find_mentioned_companies(question, company_names)
 
-chunks = results["documents"][0]
-pages = results["metadatas"][0]
+chunks = []
+pages = []
+
+if mentioned_companies:
+    for company in mentioned_companies:
+        company_results = collection.query(
+            query_embeddings=[question_embedding.tolist()],
+            n_results=3,
+            where={"company": company},
+        )
+        chunks.extend(company_results["documents"][0])
+        pages.extend(company_results["metadatas"][0])
+else:
+    results = collection.query(
+        query_embeddings=[question_embedding.tolist()],
+        n_results=5,
+    )
+    chunks = results["documents"][0]
+    pages = results["metadatas"][0]
+    
+for text, page in zip(chunks, pages):
+    print(f"{page['company']} - Page {page['page']}")
 
 labeled_chunks = [f"[Page {page['page']}] {text}" for text, page in zip(chunks, pages)]
 context = "\n\n".join(labeled_chunks)

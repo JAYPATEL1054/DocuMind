@@ -1,6 +1,5 @@
 import re
 from pypdf import PdfReader
-import pdfplumber
 import chromadb
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from sentence_transformers import SentenceTransformer
@@ -10,22 +9,46 @@ def clean_text(text):
     return re.sub(r'\b(?!A |I )([A-Z]) ([a-z]+)', r'\1\2', text)
 
 
-def extract_table_sentences(page, page_number):
+def detect_unit(text):
+    patterns = [
+        (r"in\s+\S{0,3}\s*crore", 'crore'),
+        (r'\bcrore\b', 'crore'),
+        (r"in\s+\S{0,3}\s*lakh", 'lakh'),
+        (r'\blakh\b', 'lakh'),
+        (r"in\s+\S{0,3}\s*000\b", 'thousand'),
+        (r"in\s+\S{0,3}\s*thousand", 'thousand'),
+        (r"in\s+\S{0,3}\s*million", 'million'),
+        (r"in\s+\S{0,3}\s*billion", 'billion'),
+    ]
+    for pattern, unit in patterns:
+        if re.search(pattern, text, re.IGNORECASE):
+            return unit
+    return 'unspecified unit'
+
+
+def extract_table_sentences(text, page_number):
     sentences = []
-    tables = page.extract_tables()
-    for table in tables:
-        headers = table[0]
-        if len(headers) < 4 or headers[2] is None or headers[3] is None:
+    unit = detect_unit(text)
+    lines = text.split("\n")
+    pattern = re.compile(r'^(.*[A-Za-z].*?)\s+\(?-?[\d,]+\.?\d*\)?\s+\(?-?[\d,]+\.?\d*\)?\s*$')
+
+    skip_phrases = ["Annual Report", "Integrated Annual Report", "As at March", "March 31,"]
+
+    for line in lines:
+        line = line.strip()
+        if any(phrase in line for phrase in skip_phrases):
             continue
-        period_now = headers[2].replace("\n", " ")
-        period_before = headers[3].replace("\n", " ")
-        for row in table[1:]:
-            label = row[0]
-            value_now = row[2]
-            value_before = row[3]
-            if value_now and value_before:
-                sentence = f"{label}: {value_now} crore ({period_now}), {value_before} crore ({period_before})"
-                sentences.append({"text": sentence, "page": page_number})
+        match = pattern.match(line)
+        if match:
+            numbers = re.findall(r'\(?-?[\d,]+\.?\d*\)?', line)
+            if len(numbers) >= 2:
+                label = match.group(1).strip()
+                value_now = numbers[-2]
+                value_before = numbers[-1]
+                if len(label) > 3:
+                    sentence = f"{label}: {value_now} {unit}, {value_before} {unit}"
+                    sentences.append({"text": sentence, "page": page_number})
+
     return sentences
 
 
@@ -50,11 +73,9 @@ all_chunks = []
 
 for file_path, company_name in documents.items():
     reader = PdfReader(file_path)
-    pdf = pdfplumber.open(file_path)
 
     for page_number in range(1, len(reader.pages) + 1):
         text_page = reader.pages[page_number - 1]
-        table_page = pdf.pages[page_number - 1]
 
         page_text = text_page.extract_text()
         if page_text:
@@ -63,10 +84,10 @@ for file_path, company_name in documents.items():
             for chunk in page_chunks:
                 all_chunks.append({"text": chunk, "page": page_number, "company": company_name})
 
-        table_sentences = extract_table_sentences(table_page, page_number)
-        for sentence in table_sentences:
-            sentence["company"] = company_name
-        all_chunks.extend(table_sentences)
+            table_sentences = extract_table_sentences(page_text, page_number)
+            for sentence in table_sentences:
+                sentence["company"] = company_name
+            all_chunks.extend(table_sentences)
 
 print(len(all_chunks))
 
