@@ -40,11 +40,13 @@ def extract_table_sentences(text, page_number):
             continue
         match = pattern.match(line)
         if match:
-            numbers = re.findall(r'\(?-?[\d,]+\.?\d*\)?', line)
+            all_numbers = re.findall(r'\(?-?[\d,]+\.?\d*\)?', line)
+            amount_numbers = [n for n in all_numbers if ',' in n]
+            numbers = amount_numbers if len(amount_numbers) >= 2 else all_numbers
             if len(numbers) >= 2:
                 label = match.group(1).strip()
-                value_now = numbers[-2]
-                value_before = numbers[-1]
+                value_now = numbers[0]
+                value_before = numbers[1]
                 if len(label) > 3:
                     sentence = f"{label}: {value_now} {unit}, {value_before} {unit}"
                     sentences.append({"text": sentence, "page": page_number})
