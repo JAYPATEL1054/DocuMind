@@ -14,10 +14,13 @@ def clean_currency(text):
 
 def extract_number(all_texts, concept_phrases, minimum_value=1000):
     for phrase in concept_phrases:
+        words = phrase.split()
+        flexible_phrase = r'\s+'.join(re.escape(word) for word in words)
         pattern = re.compile(
-            rf'^.*\b{re.escape(phrase)}\b.*?:\s*(\d[\d,]*\.?\d*)\s*(crore|lakh|thousand|million|billion|unspecified unit)',
+            rf'^.*\b{flexible_phrase}\b.*?:\s*(\d[\d,]*\.?\d*)\s*(crore|lakh|thousand|million|billion|unspecified unit)',
             re.IGNORECASE
         )
+        candidates = []
         for text in all_texts:
             match = pattern.match(text)
             if match:
@@ -27,7 +30,9 @@ def extract_number(all_texts, concept_phrases, minimum_value=1000):
                 if unit == "unspecified unit":
                     unit = "crore"
                 if number >= minimum_value:
-                    return number, unit
+                    candidates.append((number, unit))
+        if candidates:
+            return max(candidates, key=lambda c: c[0])
     return None, None
 
 
@@ -42,20 +47,27 @@ def convert_to_common_unit(number, unit):
     return number * conversion_to_crore[unit]
 
 
-def compare_revenue(company_a, number_a, unit_a, company_b, number_b, unit_b):
-    value_a = convert_to_common_unit(number_a, unit_a)
-    value_b = convert_to_common_unit(number_b, unit_b)
+def compare_revenues(company_numbers):
+    converted = {}
+    for company, (number, unit) in company_numbers.items():
+        converted[company] = round(convert_to_common_unit(number, unit), 1)
 
-    if value_a > value_b:
-        difference = round(value_a - value_b, 1)
-        percent = round((difference / value_b) * 100, 1)
-        return f"{company_a}'s revenue (₹{round(value_a, 1)} crore) is higher than {company_b}'s revenue (₹{round(value_b, 1)} crore) by ₹{difference} crore, a difference of {percent}%."
-    elif value_b > value_a:
-        difference = round(value_b - value_a, 1)
-        percent = round((difference / value_a) * 100, 1)
-        return f"{company_b}'s revenue (₹{round(value_b, 1)} crore) is higher than {company_a}'s revenue (₹{round(value_a, 1)} crore) by ₹{difference} crore, a difference of {percent}%."
-    else:
-        return f"{company_a} and {company_b} reported the same revenue."
+    ranked = sorted(converted.items(), key=lambda item: item[1], reverse=True)
+
+    lines = []
+    for company, value in ranked:
+        lines.append(f"{company}: ₹{value} crore")
+
+    highest_company, highest_value = ranked[0]
+    comparisons = []
+    for company, value in ranked[1:]:
+        difference = round(highest_value - value, 1)
+        percent = round((difference / value) * 100, 1)
+        comparisons.append(f"{highest_company} is higher than {company} by ₹{difference} crore ({percent}% more)")
+
+    result = "Ranked FY2026 revenue (highest to lowest):\n" + "\n".join(lines)
+    result += "\n\nComparisons:\n" + "\n".join(comparisons)
+    return result
 
 
 company_aliases = {
@@ -95,14 +107,14 @@ model = SentenceTransformer("BAAI/bge-small-en-v1.5")
 chroma_client = chromadb.PersistentClient(path="chroma_db")
 collection = chroma_client.get_or_create_collection(name="financial_documents")
 
-question = "Compare the FY2026 revenue of TCS and Infosys."
+question = "Compare the FY2026 revenue of TCS, Infosys, Reliance, HDFC, and Maruti Suzuki."
 question_embedding = model.encode(question)
 
 mentioned_companies = find_mentioned_companies(question, company_aliases)
 
 calculator_result = None
 
-if len(mentioned_companies) == 2 and "revenue" in question.lower():
+if len(mentioned_companies) >= 2 and "revenue" in question.lower():
     company_numbers = {}
     calculator_query_embedding = model.encode(CALCULATOR_QUERY)
 
@@ -118,11 +130,8 @@ if len(mentioned_companies) == 2 and "revenue" in question.lower():
         if number:
             company_numbers[company] = (number, unit)
 
-    if len(company_numbers) == 2:
-        company_a, company_b = mentioned_companies
-        number_a, unit_a = company_numbers[company_a]
-        number_b, unit_b = company_numbers[company_b]
-        calculator_result = compare_revenue(company_a, number_a, unit_a, company_b, number_b, unit_b)
+    if len(company_numbers) == len(mentioned_companies):
+        calculator_result = compare_revenues(company_numbers)
         print("Calculator result:", calculator_result)
     else:
         print("Companies with numbers found:", list(company_numbers.keys()))
