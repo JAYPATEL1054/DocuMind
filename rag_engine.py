@@ -56,14 +56,14 @@ def compare_revenues(company_numbers):
 
     lines = []
     for company, value in ranked:
-        lines.append(f"{company}: ₹{value} crore")
+        lines.append(f"{company}: ₹{value:,.1f} crore")
 
     highest_company, highest_value = ranked[0]
     comparisons = []
     for company, value in ranked[1:]:
         difference = round(highest_value - value, 1)
         percent = round((difference / value) * 100, 1)
-        comparisons.append(f"{highest_company} is higher than {company} by ₹{difference} crore ({percent}% more)")
+        comparisons.append(f"{highest_company} is higher than {company} by ₹{difference:,.1f} crore ({percent}% more)")
 
     result = "Ranked FY2026 revenue (highest to lowest):\n" + "\n".join(lines)
     result += "\n\nComparisons:\n" + "\n".join(comparisons)
