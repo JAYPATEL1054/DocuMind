@@ -133,6 +133,8 @@ def get_answer(question):
 
         if len(company_numbers) == len(mentioned_companies):
             calculator_result = compare_revenues(company_numbers)
+        else:
+            print("Companies with numbers found:", list(company_numbers.keys()))
 
     chunks = []
     pages = []

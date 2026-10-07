@@ -8,7 +8,6 @@ from sentence_transformers import SentenceTransformer
 def clean_text(text):
     return re.sub(r'\b(?!A |I )([A-Z]) ([a-z]+)', r'\1\2', text)
 
-
 def detect_unit(text):
     patterns = [
         (r"in\s+\S{0,3}\s*crore", 'crore'),

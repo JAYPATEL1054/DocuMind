@@ -1,0 +1,11 @@
+venv/
+data/
+frontend/
+.git/
+.env
+__pycache__/
+*.pyc
+test_*.py
+chunk_text.py
+extract_pdf.py
+answer.py
