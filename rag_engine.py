@@ -108,9 +108,34 @@ chroma_client = chromadb.PersistentClient(path="chroma_db")
 collection = chroma_client.get_or_create_collection(name="financial_documents")
 
 
-def get_answer(question):
+def retrieve(question):
     question_embedding = model.encode(question)
+    mentioned_companies = find_mentioned_companies(question, company_aliases)
 
+    chunks = []
+    pages = []
+
+    if mentioned_companies:
+        for company in mentioned_companies:
+            company_results = collection.query(
+                query_embeddings=[question_embedding.tolist()],
+                n_results=5,
+                where={"company": company},
+            )
+            chunks.extend(company_results["documents"][0])
+            pages.extend(company_results["metadatas"][0])
+    else:
+        results = collection.query(
+            query_embeddings=[question_embedding.tolist()],
+            n_results=5,
+        )
+        chunks = results["documents"][0]
+        pages = results["metadatas"][0]
+
+    return chunks, pages
+
+
+def get_answer(question):
     mentioned_companies = find_mentioned_companies(question, company_aliases)
 
     calculator_result = None
@@ -136,25 +161,7 @@ def get_answer(question):
         else:
             print("Companies with numbers found:", list(company_numbers.keys()))
 
-    chunks = []
-    pages = []
-
-    if mentioned_companies:
-        for company in mentioned_companies:
-            company_results = collection.query(
-                query_embeddings=[question_embedding.tolist()],
-                n_results=5,
-                where={"company": company},
-            )
-            chunks.extend(company_results["documents"][0])
-            pages.extend(company_results["metadatas"][0])
-    else:
-        results = collection.query(
-            query_embeddings=[question_embedding.tolist()],
-            n_results=5,
-        )
-        chunks = results["documents"][0]
-        pages = results["metadatas"][0]
+    chunks, pages = retrieve(question)
 
     labeled_chunks = [f"[Page {page['page']}] {clean_currency(text)}" for text, page in zip(chunks, pages)]
     context = "\n\n".join(labeled_chunks)

@@ -1,0 +1,98 @@
+[
+  {
+    "question": "What was TCS's total revenue in FY2026?",
+    "ground_truth": "267,021 crore",
+    "company": "TCS",
+    "page": [35, 58, 167]
+  },
+  {
+    "question": "What was Infosys's consolidated revenue in FY2026?",
+    "ground_truth": "178,650 crore",
+    "company": "Infosys",
+    "page": [33, 287]
+  },
+  {
+    "question": "What was Reliance Industries's consolidated revenue from operations in FY2026?",
+    "ground_truth": "1,075,675 crore",
+    "company": "Reliance Industries",
+    "page": [101, 115, 129],
+    "key_phrase": "10,75,675"
+  },
+  {
+    "question": "What was HDFC Bank's consolidated total income in FY2026?",
+    "ground_truth": "495,462.81 crore",
+    "company": "HDFC Bank",
+    "page": [472, 540, 541],
+    "key_phrase": "495,462.81"
+  },
+  {
+    "question": "What was Maruti Suzuki's consolidated revenue from operations in FY2026?",
+    "ground_truth": "1,833,160 million",
+    "company": "Maruti Suzuki",
+    "page": [222, 242],
+    "key_phrase": "1,833,160"
+  },
+  {
+    "question": "What was TCS's voluntary IT services attrition rate for FY2026?",
+    "ground_truth": "13.7%",
+    "company": "TCS",
+    "page": [55],
+    "key_phrase": "13.7"
+  },
+  {
+    "question": "What dividend per share did Reliance Industries declare for FY2026?",
+    "ground_truth": "5.5",
+    "company": "Reliance Industries",
+    "page": [72],
+    "key_phrase": "Dividend per Share H 5.5"
+  },
+  {
+    "question": "What was HDFC Bank's dividend per share for FY2026?",
+    "ground_truth": "15.50",
+    "company": "HDFC Bank",
+    "page": [5, 44, 45, 58, 234],
+    "key_phrase": "15.50"
+  },
+    {
+    "question": "What was HDFC Bank's gross NPA ratio as at March 31, 2026?",
+    "ground_truth": "1.15%",
+    "company": "HDFC Bank",
+    "page": [248],
+    "key_phrase": "Gross NPA: 1.15 per cent"
+  },
+  {
+    "question": "What was Maruti Suzuki's retail market share in FY2026?",
+    "ground_truth": "about 40%",
+    "company": "Maruti Suzuki",
+    "page": [131],
+    "key_phrase": "market share was about 40%"
+  },
+  {
+    "question": "What was Reliance Industries's consolidated net profit (before non-controlling interest) for FY2026?",
+    "ground_truth": "95,754 crore",
+    "company": "Reliance Industries",
+    "page": [4, 5, 41, 101],
+    "key_phrase": "95,754"
+  },
+  {
+    "question": "What was TCS's dividend per share for FY2026?",
+    "ground_truth": "110.00",
+    "company": "TCS",
+    "page": [70],
+    "key_phrase": "110.00 126.00 73.00"
+  },
+  {
+    "question": "What was Infosys's total dividend per share for FY2026?",
+    "ground_truth": "48.00",
+    "company": "Infosys",
+    "page": [38],
+    "key_phrase": "Total dividend 48.00 43.00"
+  },
+  {
+    "question": "What was Maruti Suzuki's dividend per share for FY2026?",
+    "ground_truth": "140",
+    "company": "Maruti Suzuki",
+    "page": [33],
+    "key_phrase": "90 125 135 140"
+  }
+]
