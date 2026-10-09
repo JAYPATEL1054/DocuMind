@@ -6,3 +6,4 @@ chromadb
 sentence-transformers
 langchain-text-splitters
 pypdf
+rank-bm25

@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 from groq import Groq
 import chromadb
 from sentence_transformers import SentenceTransformer
+from rank_bm25 import BM25Okapi
 import re
 
 
@@ -99,6 +100,9 @@ REVENUE_CONCEPT_PHRASES = [
 ]
 CALCULATOR_QUERY = "revenue from operations total income FY2026"
 
+N_TOTAL = 5
+N_KEYWORD = 3
+
 
 load_dotenv()
 
@@ -108,8 +112,75 @@ chroma_client = chromadb.PersistentClient(path="chroma_db")
 collection = chroma_client.get_or_create_collection(name="financial_documents")
 
 
+def tokenize(text):
+    return re.findall(r"[a-z0-9]+(?:[.,][a-z0-9]+)*", text.lower())
+
+
+def build_keyword_indexes():
+    indexes = {}
+    all_ids, all_docs, all_metas, all_tokens = [], [], [], []
+
+    for company in company_aliases:
+        data = collection.get(where={"company": company}, include=["documents", "metadatas"])
+        tokens = [tokenize(doc) for doc in data["documents"]]
+        indexes[company] = {
+            "ids": data["ids"],
+            "docs": data["documents"],
+            "metas": data["metadatas"],
+            "bm25": BM25Okapi(tokens),
+        }
+        all_ids.extend(data["ids"])
+        all_docs.extend(data["documents"])
+        all_metas.extend(data["metadatas"])
+        all_tokens.extend(tokens)
+
+    indexes["__all__"] = {
+        "ids": all_ids,
+        "docs": all_docs,
+        "metas": all_metas,
+        "bm25": BM25Okapi(all_tokens),
+    }
+    return indexes
+
+
+print("Building keyword index...")
+keyword_indexes = build_keyword_indexes()
+print("Keyword index ready.")
+
+
+def keyword_top(index, question, how_many):
+    scores = index["bm25"].get_scores(tokenize(question))
+    return sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:how_many]
+
+
+def retrieve_one(index, company, question, question_embedding):
+    chunks = []
+    metas = []
+    chosen_ids = set()
+
+    for i in keyword_top(index, question, N_KEYWORD):
+        chosen_ids.add(index["ids"][i])
+        chunks.append(index["docs"][i])
+        metas.append(index["metas"][i])
+
+    query_args = {"query_embeddings": [question_embedding], "n_results": N_TOTAL}
+    if company:
+        query_args["where"] = {"company": company}
+    results = collection.query(**query_args)
+
+    for chunk_id, doc, meta in zip(results["ids"][0], results["documents"][0], results["metadatas"][0]):
+        if len(chunks) >= N_TOTAL:
+            break
+        if chunk_id not in chosen_ids:
+            chosen_ids.add(chunk_id)
+            chunks.append(doc)
+            metas.append(meta)
+
+    return chunks, metas
+
+
 def retrieve(question):
-    question_embedding = model.encode(question)
+    question_embedding = model.encode(question).tolist()
     mentioned_companies = find_mentioned_companies(question, company_aliases)
 
     chunks = []
@@ -117,20 +188,13 @@ def retrieve(question):
 
     if mentioned_companies:
         for company in mentioned_companies:
-            company_results = collection.query(
-                query_embeddings=[question_embedding.tolist()],
-                n_results=5,
-                where={"company": company},
+            company_chunks, company_metas = retrieve_one(
+                keyword_indexes[company], company, question, question_embedding
             )
-            chunks.extend(company_results["documents"][0])
-            pages.extend(company_results["metadatas"][0])
+            chunks.extend(company_chunks)
+            pages.extend(company_metas)
     else:
-        results = collection.query(
-            query_embeddings=[question_embedding.tolist()],
-            n_results=5,
-        )
-        chunks = results["documents"][0]
-        pages = results["metadatas"][0]
+        chunks, pages = retrieve_one(keyword_indexes["__all__"], None, question, question_embedding)
 
     return chunks, pages
 
