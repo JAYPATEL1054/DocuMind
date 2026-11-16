@@ -27,7 +27,8 @@ def get_target(item):
     return normalize(match.group(0))
 
 
-with open("eval/test_set.json", encoding="utf-8") as f:
+test_path = sys.argv[2] if len(sys.argv) > 2 else "eval/test_set.json"
+with open(test_path, encoding="utf-8") as f:
     test_set = json.load(f)
 
 companies = {}

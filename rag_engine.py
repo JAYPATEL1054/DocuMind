@@ -28,12 +28,12 @@ def extract_number(all_texts, concept_phrases, minimum_value=1000):
                 number_str = match.group(1).replace(",", "")
                 unit = match.group(2).lower()
                 number = float(number_str)
-                if unit == "unspecified unit":
-                    unit = "crore"
-                if number >= minimum_value:
+                if unit != "unspecified unit" and number >= minimum_value:
                     candidates.append((number, unit))
         if candidates:
-            return max(candidates, key=lambda c: c[0])
+            if len(set(candidates)) == 1:
+                return candidates[0]
+            return None, None
     return None, None
 
 
@@ -93,15 +93,11 @@ def find_mentioned_companies(question, company_aliases):
 
 REVENUE_CONCEPT_PHRASES = [
     "revenue from operations",
-    "total income",
-    "interest earned",
-    "net sales",
-    "value of sales",
 ]
 CALCULATOR_QUERY = "revenue from operations total income FY2026"
 
-N_TOTAL = 5
-N_KEYWORD = 3
+N_TOTAL = 12
+N_KEYWORD = 8
 
 
 load_dotenv()
@@ -126,6 +122,17 @@ collection = chroma_client.get_collection(name=collection_name)
 
 def tokenize(text):
     return re.findall(r"[a-z0-9]+(?:[.,][a-z0-9]+)*", text.lower())
+
+
+RETRIEVAL_STOPWORDS = set(
+    "what was were did does how many much the a an its in at for of to from as on report reported annual fiscal year fy2026 fy2025 2025 2026 25 26 march 31".split()
+)
+
+
+def simplified_retrieval_query(question, company):
+    ignored = RETRIEVAL_STOPWORDS | (set(tokenize(company)) if company else set())
+    terms = [term for term in tokenize(question) if term not in ignored]
+    return " ".join(terms) if terms else question
 
 
 def build_keyword_indexes():
@@ -166,29 +173,86 @@ def keyword_top(index, question, how_many):
 
 
 def retrieve_one(index, company, question, question_embedding):
-    chunks = []
-    metas = []
-    chosen_ids = set()
+    simplified = simplified_retrieval_query(question, company)
 
-    for i in keyword_top(index, question, N_KEYWORD):
-        chosen_ids.add(index["ids"][i])
-        chunks.append(index["docs"][i])
-        metas.append(index["metas"][i])
+    remove = {
+        "consolidated", "integrated", "financial", "highlights",
+        "overview", "annual", "report", "statement", "ten",
+        "year", "large", "sales"
+    }
 
-    query_args = {"query_embeddings": [question_embedding], "n_results": N_TOTAL}
+    core = [term for term in tokenize(simplified) if term not in remove]
+
+    variants = list(dict.fromkeys([
+        " ".join(core),
+        " ".join("volumes" if term == "volume" else term for term in core)
+    ]))
+    variants = [variant for variant in variants if variant]
+
+    primary = [
+        index["ids"][i]
+        for i in keyword_top(index, simplified, N_KEYWORD)
+    ]
+
+    query_args = {
+        "query_embeddings": [question_embedding],
+        "n_results": N_TOTAL
+    }
+
     if company:
         query_args["where"] = {"company": company}
-    results = collection.query(**query_args)
 
-    for chunk_id, doc, meta in zip(results["ids"][0], results["documents"][0], results["metadatas"][0]):
-        if len(chunks) >= N_TOTAL:
-            break
-        if chunk_id not in chosen_ids:
-            chosen_ids.add(chunk_id)
-            chunks.append(doc)
-            metas.append(meta)
+    vector_results = collection.query(**query_args)
+    vector_ids = vector_results["ids"][0]
 
-    return chunks, metas
+    baseline = list(dict.fromkeys(primary + vector_ids))[:N_TOTAL]
+
+    lists = {
+        "simplified": primary,
+        "vector": vector_ids
+    }
+
+    for name, variant in zip(("compact", "plural"), variants):
+        lists[name] = [
+            index["ids"][i]
+            for i in keyword_top(index, variant, 10)
+        ]
+
+    pool = list(dict.fromkeys(
+        baseline + [
+            chunk_id
+            for name in ("compact", "plural")
+            for chunk_id in lists.get(name, [])
+        ]
+    ))
+
+    weights = {
+        "simplified": 1.0,
+        "compact": 1.5,
+        "plural": 1.5,
+        "vector": 0.5
+    }
+
+    scores = {chunk_id: 0.0 for chunk_id in pool}
+
+    for method, ids in lists.items():
+        for position, chunk_id in enumerate(ids, 1):
+            if chunk_id in scores:
+                scores[chunk_id] += weights[method] / (60 + position)
+
+    ranked = sorted(
+        pool,
+        key=lambda chunk_id: scores[chunk_id],
+        reverse=True
+    )[:N_TOTAL]
+
+    documents = dict(zip(index["ids"], index["docs"]))
+    metadata = dict(zip(index["ids"], index["metas"]))
+
+    return (
+        [documents[chunk_id] for chunk_id in ranked],
+        [metadata[chunk_id] for chunk_id in ranked]
+    )
 
 
 def retrieve(question):
@@ -211,12 +275,21 @@ def retrieve(question):
     return chunks, pages
 
 
+def asks_only_fy2026(question):
+    years = re.findall(r"\bFY\s*(20\d{2})(?!\s*[-–/])\b", question, re.IGNORECASE)
+    ranges = re.findall(r"\b(?:FY\s*)?(20\d{2})\s*[-–/]\s*(\d{2}|20\d{2})\b", question, re.IGNORECASE)
+    return bool(years or ranges) and all(year == "2026" for year in years) and all(
+        (start, end) in {("2025", "26"), ("2025", "2026")}
+        for start, end in ranges
+    )
+
+
 def get_answer(question):
     mentioned_companies = find_mentioned_companies(question, company_aliases)
 
     calculator_result = None
 
-    if len(mentioned_companies) >= 2 and "revenue" in question.lower():
+    if len(mentioned_companies) >= 2 and "revenue" in question.lower() and asks_only_fy2026(question):
         company_numbers = {}
         calculator_query_embedding = model.encode(CALCULATOR_QUERY)
 
