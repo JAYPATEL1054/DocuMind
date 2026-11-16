@@ -29,7 +29,7 @@
     "question": "What was Maruti Suzuki's consolidated revenue from operations in FY2026?",
     "ground_truth": "1,833,160 million",
     "company": "Maruti Suzuki",
-    "page": [222, 242],
+    "page": [222, 239, 242],
     "key_phrase": "1,833,160"
   },
   {
@@ -40,11 +40,11 @@
     "key_phrase": "13.7"
   },
   {
-    "question": "What dividend per share did Reliance Industries declare for FY2026?",
-    "ground_truth": "5.5",
+    "question": "What dividend per share did Reliance Industries' board recommend for FY2026?",
+    "ground_truth": "₹6 per equity share",
     "company": "Reliance Industries",
-    "page": [72],
-    "key_phrase": "Dividend per Share H 5.5"
+    "page": [41],
+    "key_phrase": "recommended a dividend of ₹ 6/-"
   },
   {
     "question": "What was HDFC Bank's dividend per share for FY2026?",

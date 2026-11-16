@@ -1,3 +1,4 @@
+import sys
 import json
 import re
 from rag_engine import retrieve
@@ -34,7 +35,8 @@ def label(result):
     return "PASS" if result else "FAIL"
 
 
-with open("eval/test_set.json", encoding="utf-8") as f:
+test_path = sys.argv[1] if len(sys.argv) > 1 else "eval/test_set.json"
+with open(test_path, encoding="utf-8") as f:
     test_set = json.load(f)
 
 fact_results = []

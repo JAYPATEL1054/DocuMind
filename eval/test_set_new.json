@@ -1,0 +1,44 @@
+[
+  {
+    "question": "What was HDFC Bank's net NPA ratio as at March 31, 2026?",
+    "ground_truth": "0.38%",
+    "company": "HDFC Bank",
+    "page": [255],
+    "key_phrase": "Net NPA ratio stood at 0.38 per cent"
+  },
+  {
+    "question": "What was HDFC Bank's standalone profit after tax for FY2026?",
+    "ground_truth": "74,671.30 crore",
+    "company": "HDFC Bank",
+    "page": [16, 58, 234, 247, 248, 250],
+    "key_phrase": "74,671.3"
+  },
+  {
+    "question": "How much did Reliance Industries spend on CSR in FY2026?",
+    "ground_truth": "1,223 crore",
+    "company": "Reliance Industries",
+    "page": [43, 46, 61, 78],
+    "key_phrase": "1,223 crore"
+  },
+  {
+    "question": "What was Reliance Industries's consolidated EBITDA in FY2026?",
+    "ground_truth": "2,07,911 crore",
+    "company": "Reliance Industries",
+    "page": [4, 5, 41],
+    "key_phrase": "2,07,911"
+  },
+  {
+    "question": "What notice period does TCS require for termination of employment?",
+    "ground_truth": "three months",
+    "company": "TCS",
+    "page": [55],
+    "key_phrase": "three months"
+  },
+  {
+    "question": "At what price per share did Infosys complete its fiscal 2026 buyback?",
+    "ground_truth": "1,800",
+    "company": "Infosys",
+    "page": [38, 61],
+    "key_phrase": "1,800/-"
+  }
+]

@@ -1,0 +1,702 @@
+[
+  {
+    "question": "What was TCS's reported operating margin for FY2026?",
+    "ground_truth": "25.0%",
+    "company": "TCS",
+    "page": [
+      58
+    ],
+    "key_phrase": "25.0%",
+    "difficulty": "medium",
+    "topic": "profitability",
+    "source_excerpt": "closed the year with a strong and resilient order book of U S$ 40.7 billion. EBIT margins reached 25.0% in FY 2026, up from 24.3% the previous year, marking the highest operating margin in four years. Through its investments in ‘Build-Acquire-Partner’, TCS reinvested most of th",
+    "source_pdf": "tcs_annual_report_2025_26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What was TCS's consolidated EBIT before other income for FY2026?",
+    "ground_truth": "₹66,838 crore",
+    "company": "TCS",
+    "page": [
+      58
+    ],
+    "key_phrase": "66,838",
+    "difficulty": "hard",
+    "topic": "profitability",
+    "source_excerpt": "th Amount % of Revenue Revenue from operations 267,021 100.0 4.6 255,324 100.0 Earnings before interest and tax (EBIT) (Before other income) 66,838 25.0 7.5 62,165 24.3 Profit after tax attributable to shareholders of the Company 52,820 19.8 8.8 48,553 19.0 arninŐs per share ;in ₹Ϳ 145.99",
+    "source_pdf": "tcs_annual_report_2025_26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What was the FY2026 profit attributable to TCS shareholders in its consolidated statement of profit and loss?",
+    "ground_truth": "₹49,210 crore",
+    "company": "TCS",
+    "page": [
+      167
+    ],
+    "key_phrase": "49,210",
+    "difficulty": "hard",
+    "topic": "profitability",
+    "source_excerpt": "E IN COME FOR TH E Y EAR 52, 204 49, 386 Profit for the year attributable to: Shareholders of the Company 49,210 48,553 Non-controlling interests 244 244 49, 454 48, 7 97 Other comprehensive income for the year attributable to: Shareholders of the Company 2,711 571 Non-controlling",
+    "source_pdf": "tcs_annual_report_2025_26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What was TCS's FY2026 basic and diluted earnings per share in the consolidated notes?",
+    "ground_truth": "₹136.01 per share",
+    "company": "TCS",
+    "page": [
+      224
+    ],
+    "key_phrase": "136.01",
+    "difficulty": "hard",
+    "topic": "earnings",
+    "source_excerpt": "10 48,553 Weighted average number of equity shares 361,80,87,518 361,80,87,518 Basic and diluted earnings per share (H) 136.01 134.19 Face value per equity share (H) 1 1 Class B compulsorily convertible preference shares, issued by HyperVault AI Data Center Limited, a subsidiary of the Compan",
+    "source_pdf": "tcs_annual_report_2025_26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What was TCS's annualised AI-services revenue reported in FY2026?",
+    "ground_truth": "US$2.3 billion",
+    "company": "TCS",
+    "page": [
+      14
+    ],
+    "key_phrase": "2.3 billion",
+    "difficulty": "medium",
+    "topic": "business",
+    "source_excerpt": "GBS Re-architecting business operations 05 Leadership in AI U S$ 2.3 billion annualised AI revenue 100% Sales and Presales Personnel trained in AI 270K Employees with higher order skills TCS AI Hackathon: 281K Participants Revenue Employees > 5,000 projects 65/66 Clien",
+    "source_pdf": "tcs_annual_report_2025_26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What total contract value did TCS report for FY2026?",
+    "ground_truth": "US$40.7 billion",
+    "company": "TCS",
+    "page": [
+      23
+    ],
+    "key_phrase": "40.7 billion",
+    "difficulty": "medium",
+    "topic": "business",
+    "source_excerpt": "lion U pgrade to AAA brand strength U S$ 50 Mn+ Clients 139 (+ 9 Y - o- Y ) Total Contract Value $ 40. 7 billion Acceleration in Annualised AI Revenue - $ 2. 3 billion Social Capital N atural Capital Renewable energy as % of total energy consumed 7 9% Rooftop solar",
+    "source_pdf": "tcs_annual_report_2025_26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "How many employees did TCS report in its FY2026 integrated business model?",
+    "ground_truth": "584,519 employees",
+    "company": "TCS",
+    "page": [
+      23
+    ],
+    "key_phrase": "584,519",
+    "difficulty": "medium",
+    "topic": "workforce",
+    "source_excerpt": "H uman Capital Employee benefits and expense - ༤ϭϱϰ͕ϵϵϰ\u0003ĐƌŽƌe Employees - 584, 519 Average Learning Hours per employee - 120+ hours Intellectual Capital R&I Spend ༤Ϯ͕ϵϬϬ\u0003ĐƌŽƌe Number of Pace Ports and Studios - 14 No. of research and innovation centres -",
+    "source_pdf": "tcs_annual_report_2025_26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What share of TCS's total energy consumption came from renewable energy in FY2026?",
+    "ground_truth": "79%",
+    "company": "TCS",
+    "page": [
+      23
+    ],
+    "key_phrase": "79%",
+    "difficulty": "hard",
+    "topic": "sustainability",
+    "source_excerpt": "l Capital N atural Capital Renewable energy as % of total energy consumed 7 9% Rooftop solar generation capacity across TCS campuses 13. 1 MW p % total office space (for India) as per Indian Green Building Council standards - 7 9. 4% Reduction in Scope",
+    "source_pdf": "tcs_annual_report_2025_26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What were TCS's consolidated cash and cash equivalents as at March 31, 2026?",
+    "ground_truth": "₹6,417 crore",
+    "company": "TCS",
+    "page": [
+      166
+    ],
+    "key_phrase": "6,417",
+    "difficulty": "hard",
+    "topic": "balance_sheet",
+    "source_excerpt": "de receivables Billed 8(b) 57,630 50,142 U nbilled 10,084 8,904 Cash and cash equivalents 8(c) 6,417 8,342 Other balances with banks 8(d) 6,491 7,121 Loans 8(e) 1,659 9 Other financial assets 8(f) 1,833 2,742 Income tax assets (net) 1,259 257 Other assets 1",
+    "source_pdf": "tcs_annual_report_2025_26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What were TCS's total consolidated assets as at March 31, 2026?",
+    "ground_truth": "₹1,82,372 crore",
+    "company": "TCS",
+    "page": [
+      166
+    ],
+    "key_phrase": "1,82,372",
+    "difficulty": "hard",
+    "topic": "balance_sheet",
+    "source_excerpt": "57 Other assets 10(d) 16,533 14,784 Total current assets 1, 35, 7 05 1, 23, 011 TOTAL ASSETS 1, 82, 37 2 1, 59, 629 EQ U ITY AN D LIABILITIES Eq uity Share capital 8(m) 362 362 Other equity 1,06,878 94,394 Eq uity attributable to shareholders of the Company 1, 07 , 240 9",
+    "source_pdf": "tcs_annual_report_2025_26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What was Infosys's net profit in Indian rupees for fiscal 2026 in its five-year performance highlights?",
+    "ground_truth": "₹29,440 crore",
+    "company": "Infosys",
+    "page": [
+      16
+    ],
+    "key_phrase": "29,440",
+    "difficulty": "medium",
+    "topic": "profitability",
+    "source_excerpt": "5 FY 2024 FY 2023 FY 2022 Revenues 1,78,650 1,62,990 1,53,670 1,46,767 1,21,641 Net profit# 29,440 26,713 26,233 24,095 22,110 Basic earnings per share (in ₹) 71.58 64.50 63.39 57.63 52.52 Market capitalization 5,07,192 6,52,332 6,21,821 5,92,394 8,02,162 In US$ million",
+    "source_pdf": "infosys-ar-26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What was Infosys's basic earnings per share for fiscal 2026 in the five-year highlights?",
+    "ground_truth": "₹71.58 per share",
+    "company": "Infosys",
+    "page": [
+      16
+    ],
+    "key_phrase": "71.58",
+    "difficulty": "medium",
+    "topic": "earnings",
+    "source_excerpt": "2,990 1,53,670 1,46,767 1,21,641 Net profit# 29,440 26,713 26,233 24,095 22,110 Basic earnings per share (in ₹) 71.58 64.50 63.39 57.63 52.52 Market capitalization 5,07,192 6,52,332 6,21,821 5,92,394 8,02,162 In US$ million, except per equity share data* FY 2026 FY 2025 FY 2024 FY 20",
+    "source_pdf": "infosys-ar-26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What adjusted operating margin did Infosys report for fiscal 2026?",
+    "ground_truth": "21.0%",
+    "company": "Infosys",
+    "page": [
+      26
+    ],
+    "key_phrase": "21.0%",
+    "difficulty": "medium",
+    "topic": "profitability",
+    "source_excerpt": "ncial Capital Delivering value Performance highlights 9.6% Revenue growth 21.0% Adjusted operating margin (1) 31.6% Return on Equity AAA CRISIL Rating 11.6% Dividend per share growth 11.0% EPS growth We obtain our Financial Capital through the funds generated from our business operat",
+    "source_pdf": "infosys-ar-26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What return on equity did Infosys report in its fiscal 2026 financial capital highlights?",
+    "ground_truth": "31.6%",
+    "company": "Infosys",
+    "page": [
+      26
+    ],
+    "key_phrase": "31.6%",
+    "difficulty": "medium",
+    "topic": "profitability",
+    "source_excerpt": "rmance highlights 9.6% Revenue growth 21.0% Adjusted operating margin (1) 31.6% Return on Equity AAA CRISIL Rating 11.6% Dividend per share growth 11.0% EPS growth We obtain our Financial Capital through the funds generated from our business operations and financing activiti",
+    "source_pdf": "infosys-ar-26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "How many employees were shown in the Infosys fiscal 2026 corporate overview snapshot?",
+    "ground_truth": "3,28,594 employees",
+    "company": "Infosys",
+    "page": [
+      10
+    ],
+    "key_phrase": "3,28,594",
+    "difficulty": "medium",
+    "topic": "workforce",
+    "source_excerpt": "About Infosys Corporate overview 3,28,594 Employees 1,965 Active clients `1,78,650 cr Total revenues in fiscal 2026 Since we refreshed our ESG Vision 2030 in 2025, we have translated ambition into action: we have advanced our",
+    "source_pdf": "infosys-ar-26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What was the total fiscal 2026 turnover rate for Infosys permanent employees?",
+    "ground_truth": "12.6%",
+    "company": "Infosys",
+    "page": [
+      144
+    ],
+    "key_phrase": "12.6",
+    "difficulty": "hard",
+    "topic": "workforce",
+    "source_excerpt": "Female Total Male Female Total Male Female Total Permanent employees 13.2 11.6 12.6 14.5 13.6 14.1 12.6 12.5 12.6 Permanent workers NA * Voluntary attrition for IT services excluding business process management services, products and platforms V. Holding, Subsid",
+    "source_pdf": "infosys-ar-26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What was Infosys's consolidated carrying value of goodwill on March 31, 2026?",
+    "ground_truth": "₹12,117 crore",
+    "company": "Infosys",
+    "page": [
+      76
+    ],
+    "key_phrase": "12,117",
+    "difficulty": "medium",
+    "topic": "balance_sheet",
+    "source_excerpt": "tructure. 4. Goodwill and other intangible assets On a consolidated basis, the carrying value of goodwill as at March 31, 2026, amounted to ₹12,117 crore, as compared to ₹10,106 crore as at March 31, 2025. The increase during the year is primarily attributable to goodwill recognize",
+    "source_pdf": "infosys-ar-26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What was Infosys's consolidated income tax expense in fiscal 2026?",
+    "ground_truth": "₹10,521 crore",
+    "company": "Infosys",
+    "page": [
+      79
+    ],
+    "key_phrase": "10,521",
+    "difficulty": "hard",
+    "topic": "profitability",
+    "source_excerpt": "of the Income-tax Act. Particulars Standalone Consolidated 2026 2025 2026 2025 Income tax expense (In ₹ crore) 9,546 9,873 10,521 10,858 Effective tax rate (In %) 24.6 27.9 26.3 28.9 Effective tax rate is generally influenced by various factors, including differential tax rat",
+    "source_pdf": "infosys-ar-26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What were Infosys's consolidated total assets at March 31, 2026?",
+    "ground_truth": "₹1,55,967 crore",
+    "company": "Infosys",
+    "page": [
+      285
+    ],
+    "key_phrase": "1,55,967",
+    "difficulty": "hard",
+    "topic": "balance_sheet",
+    "source_excerpt": "urrent assets 2.10 15,145 11,940 Total current assets 1,03,489 97,099 Total assets 1,55,967 1,48,903 Consolidated Balance Sheet",
+    "source_pdf": "infosys-ar-26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What were Infosys's consolidated cash and cash equivalents at March 31, 2026?",
+    "ground_truth": "₹22,201 crore",
+    "company": "Infosys",
+    "page": [
+      285
+    ],
+    "key_phrase": "22,201",
+    "difficulty": "hard",
+    "topic": "balance_sheet",
+    "source_excerpt": "Investments 2.5 12,950 12,482 Trade receivables 2.8 35,234 31,158 Cash and cash equivalents 2.9 22,201 24,455 Loans 2.6 234 249 Other financial assets 2.7 15,890 13,840 Income tax assets (net) 2.17 1,835 2,975 Other current assets 2.10 15,145 11,940",
+    "source_pdf": "infosys-ar-26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What revenue did Reliance Industries' Retail segment report for FY2025–26?",
+    "ground_truth": "₹3,71,085 crore",
+    "company": "Reliance Industries",
+    "page": [
+      3
+    ],
+    "key_phrase": "3,71,085",
+    "difficulty": "medium",
+    "topic": "segments",
+    "source_excerpt": "es Exploration, Field Development, Field Management and Operations Revenue J3,71,085 Crore 12.1% US$ 39.1 Billion EBITDA J27,034 Crore 7.7% US$ 2.9 Billion Revenue J1,76,164 Crore 14.3% US$ 18.6 Billion EBITDA J76,560 Crore 17.8% US$ 8.1 Billion Reve",
+    "source_pdf": "RIL-Integrated-Annual-Report-2025-26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What revenue did Reliance Industries' Digital Services segment report for FY2025–26?",
+    "ground_truth": "₹1,76,164 crore",
+    "company": "Reliance Industries",
+    "page": [
+      3
+    ],
+    "key_phrase": "1,76,164",
+    "difficulty": "medium",
+    "topic": "segments",
+    "source_excerpt": "12.1% US$ 39.1 Billion EBITDA J27,034 Crore 7.7% US$ 2.9 Billion Revenue J1,76,164 Crore 14.3% US$ 18.6 Billion EBITDA J76,560 Crore 17.8% US$ 8.1 Billion Revenue J40,682 Crore 96.6% US$ 4.3 Billion EBITDA J5,842 Crore 218.7% US$ 0.6 Billion Revenu",
+    "source_pdf": "RIL-Integrated-Annual-Report-2025-26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What revenue did Reliance Industries' Oil-to-Chemicals segment report for FY2025–26?",
+    "ground_truth": "₹6,62,401 crore",
+    "company": "Reliance Industries",
+    "page": [
+      3
+    ],
+    "key_phrase": "6,62,401",
+    "difficulty": "medium",
+    "topic": "segments",
+    "source_excerpt": "96.6% US$ 4.3 Billion EBITDA J5,842 Crore 218.7% US$ 0.6 Billion Revenue J6,62,401 Crore 5.7% US$ 69.9 Billion EBITDA J60,546 Crore 10.1% US$ 6.4 Billion Revenue J23,861 Crore 5.4% US$ 2.5 Billion EBITDA J19,050 Crore 10.1% US$ 2.0 Billion Media an",
+    "source_pdf": "RIL-Integrated-Annual-Report-2025-26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What was Reliance Industries' consolidated net debt at March 31, 2026?",
+    "ground_truth": "₹1,24,717 crore",
+    "company": "Reliance Industries",
+    "page": [
+      5
+    ],
+    "key_phrase": "1,24,717",
+    "difficulty": "medium",
+    "topic": "balance_sheet",
+    "source_excerpt": "Gross debt as on March 31, 2026 was H 3,74,421 crore (US$ 39.5 billion) and Net debt stood at H 1,24,717 crore (US$ 13.2 billion). Capex RIL’s capital expenditure for FY 2025-26 stood at H 1,44,271 crore (US$ 15.2 billion) as compared to H 1,31,107 crore in the previo",
+    "source_pdf": "RIL-Integrated-Annual-Report-2025-26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "How much capital expenditure did Reliance Industries report for FY2025–26?",
+    "ground_truth": "₹1,44,271 crore",
+    "company": "Reliance Industries",
+    "page": [
+      5
+    ],
+    "key_phrase": "1,44,271",
+    "difficulty": "medium",
+    "topic": "cash_flow",
+    "source_excerpt": "lion) and Net debt stood at H 1,24,717 crore (US$ 13.2 billion). Capex RIL’s capital expenditure for FY 2025-26 stood at H 1,44,271 crore (US$ 15.2 billion) as compared to H 1,31,107 crore in the previous financial year. Capex requirements were adequately funded by cash profits. Capex",
+    "source_pdf": "RIL-Integrated-Annual-Report-2025-26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What were Reliance Industries' total consolidated assets for FY2025–26 in its ten-year financial highlights?",
+    "ground_truth": "₹21,78,140 crore",
+    "company": "Reliance Industries",
+    "page": [
+      5
+    ],
+    "key_phrase": "21,78,140",
+    "difficulty": "hard",
+    "topic": "balance_sheet",
+    "source_excerpt": "7,221 11,03,851 10,03,287 7,87,295 6,56,999 6,31,505 5,65,840 5,85,094 5,18,471 Total Assets 229,677 21,78,140 19,50,121 17,55,986 16,07,431 14,99,665 13,21,212 11,65,915 10,02,406 8,16,348 7,06,802 Market Capitalisation^ 191,818 18,19,103 17,25,378 20,14,011 15,77,09",
+    "source_pdf": "RIL-Integrated-Annual-Report-2025-26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What was Reliance Industries' consolidated earnings per share for FY2025–26?",
+    "ground_truth": "₹59.7 per share",
+    "company": "Reliance Industries",
+    "page": [
+      5
+    ],
+    "key_phrase": "59.7",
+    "difficulty": "hard",
+    "topic": "earnings",
+    "source_excerpt": "23 *** FY 2021-22 FY 2020-21 FY 2019-20 FY 2018-19 FY 2017-18 FY 2016-17 Earnings Per Share (I)* 0.6 59.7 51.5 102.9 98.0 89.5 76.4 63.1 66.8 61.0 101.3 Turnover Per Share (I)* 9.2 868.9 791.6 1,478.1 1,440.8 1,165.7 836.7 1,041.1 1,0",
+    "source_pdf": "RIL-Integrated-Annual-Report-2025-26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What consolidated net profit margin did Reliance Industries report in its FY2025–26 ten-year highlights?",
+    "ground_truth": "8.1%",
+    "company": "Reliance Industries",
+    "page": [
+      5
+    ],
+    "key_phrase": "8.1",
+    "difficulty": "hard",
+    "topic": "profitability",
+    "source_excerpt": "r (%) - 17.7 17.1 17.8 15.8 15.7 18.1 15.5 14.8 17.2 16.8 Net Profit Margin (%)** - 8.1 7.6 7.9 7.6 8.4 10.0 6.0 6.4 8.4 9.0 RONW (%)** - 14.7 14.6 16.3 15.0 13.2 13.1 12.7 15.1 16.9 16.4 ROCE (%)** - 11.0",
+    "source_pdf": "RIL-Integrated-Annual-Report-2025-26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What were Reliance Industries' consolidated cash profits in FY2025–26?",
+    "ground_truth": "₹1,71,258 crore",
+    "company": "Reliance Industries",
+    "page": [
+      5
+    ],
+    "key_phrase": "1,71,258",
+    "difficulty": "medium",
+    "topic": "cash_flow",
+    "source_excerpt": "revious financial year. Consolidated cash-profits for the year increased to H 1,71,258 crore growing 16.6% Y-o-Y. Segment Performance Digital Services (EBITDA up 17.8%): Jio solidified its leadership in the Indian digital ecosystem, crossing several operational",
+    "source_pdf": "RIL-Integrated-Annual-Report-2025-26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "How large was Reliance Industries' workforce in its FY2025–26 annual-report overview?",
+    "ground_truth": "4,19,911 employees",
+    "company": "Reliance Industries",
+    "page": [
+      2
+    ],
+    "key_phrase": "4,19,911",
+    "difficulty": "medium",
+    "topic": "workforce",
+    "source_excerpt": "digital technologies driving India's progress in technological innovation A workforce of 4,19,911 supporting operations across diversified business segments Democratising Access and Opportunity 524 Mn+ Digital subscribers of Jio, one of the world’s large",
+    "source_pdf": "RIL-Integrated-Annual-Report-2025-26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What deposits did HDFC Bank report in its FY2025–26 integrated report highlights?",
+    "ground_truth": "₹31,05,250 crore",
+    "company": "HDFC Bank",
+    "page": [
+      9
+    ],
+    "key_phrase": "31,05,250",
+    "difficulty": "medium",
+    "topic": "balance_sheet",
+    "source_excerpt": "STRONG FINANCIALS J29,37,166 crore ADVANCES J31,05,250 crore DEPOSITS 1.15% GROSS NPA 19.7% CAPITAL ADEQUACY RATIO 1.94% RETURN ON AVERAGE ASSETS Prudent risk management and strong capital buffers enable consistent financial performanc",
+    "source_pdf": "HDFC_Bank_IR26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What advances did HDFC Bank report in its FY2025–26 integrated report highlights?",
+    "ground_truth": "₹29,37,166 crore",
+    "company": "HDFC Bank",
+    "page": [
+      9
+    ],
+    "key_phrase": "29,37,166",
+    "difficulty": "medium",
+    "topic": "balance_sheet",
+    "source_excerpt": "STRONG FINANCIALS J29,37,166 crore ADVANCES J31,05,250 crore DEPOSITS 1.15% GROSS NPA 19.7% CAPITAL ADEQUACY RATIO 1.94% RETURN ON AVERAGE ASSETS Prudent risk management and strong capital buffers enable consi",
+    "source_pdf": "HDFC_Bank_IR26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What capital adequacy ratio did HDFC Bank report for FY2025–26?",
+    "ground_truth": "19.7%",
+    "company": "HDFC Bank",
+    "page": [
+      9
+    ],
+    "key_phrase": "19.7%",
+    "difficulty": "medium",
+    "topic": "regulatory",
+    "source_excerpt": "29,37,166 crore ADVANCES J31,05,250 crore DEPOSITS 1.15% GROSS NPA 19.7% CAPITAL ADEQUACY RATIO 1.94% RETURN ON AVERAGE ASSETS Prudent risk management and strong capital buffers enable consistent financial performance. COMMITTED TO A SUSTAINABLE FUTURE J1,316.18 cro",
+    "source_pdf": "HDFC_Bank_IR26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What return on equity did HDFC Bank report for FY2025–26?",
+    "ground_truth": "14.3%",
+    "company": "HDFC Bank",
+    "page": [
+      58
+    ],
+    "key_phrase": "14.3%",
+    "difficulty": "medium",
+    "topic": "profitability",
+    "source_excerpt": "ore y Profit after tax: H74,671.30 crore y Return on Average Assets: 1.94% y Return on Equity: 14.3% y Cost-to-income ratio: 38.0% y Capital Adequacy Ratio:19.7% y Net NPA: 0.38% y Dividend Per Share: H15.50^ 4 5 HUMAN y Employee base: 2,11,178 y Employee expense",
+    "source_pdf": "HDFC_Bank_IR26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What return on average assets did HDFC Bank report for FY2025–26?",
+    "ground_truth": "1.94%",
+    "company": "HDFC Bank",
+    "page": [
+      58
+    ],
+    "key_phrase": "1.94%",
+    "difficulty": "medium",
+    "topic": "profitability",
+    "source_excerpt": "re y Net Revenues: H1,91,218.60 crore y Profit after tax: H74,671.30 crore y Return on Average Assets: 1.94% y Return on Equity: 14.3% y Cost-to-income ratio: 38.0% y Capital Adequacy Ratio:19.7% y Net NPA: 0.38% y Dividend Per Share: H15.50^ 4 5 HUMAN y Employee base: 2,11",
+    "source_pdf": "HDFC_Bank_IR26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What earnings per share did HDFC Bank report for FY2025–26?",
+    "ground_truth": "₹48.62 per share",
+    "company": "HDFC Bank",
+    "page": [
+      44
+    ],
+    "key_phrase": "48.62",
+    "difficulty": "medium",
+    "topic": "earnings",
+    "source_excerpt": "Bank continued to deliver value to shareholders, with a ROE of 14.3 per cent. Earnings Per Share (EPS) increased by 10.1 per cent to I48.62, while dividend per share rose by 40.9 per cent to I15.50 in FY 2025-26. HDFC Bank’s Balance Sheet size grew by 11.6 per cent, with",
+    "source_pdf": "HDFC_Bank_IR26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "How many branches and digital banking units did HDFC Bank have at March 31, 2026?",
+    "ground_truth": "9,689",
+    "company": "HDFC Bank",
+    "page": [
+      18
+    ],
+    "key_phrase": "9,689",
+    "difficulty": "medium",
+    "topic": "operations",
+    "source_excerpt": "in the Financial Year 2025-26 taking the total number of branches and DBUs to 9,689 as of March 31, 2026. WE HAVE DEVELOPED SEVERAL DIGITAL SERVICE JOURNEYS WHICH WE HAVE ENCOURAGED CUSTOMERS TO ADOPT. TURNAROUND TIMES HAVE VASTLY REDUCED DUE TO THE ADOPTION",
+    "source_pdf": "HDFC_Bank_IR26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "How many employees did HDFC Bank report in its FY2025–26 highlights?",
+    "ground_truth": "2,11,178 employees",
+    "company": "HDFC Bank",
+    "page": [
+      8
+    ],
+    "key_phrase": "2,11,178",
+    "difficulty": "medium",
+    "topic": "workforce",
+    "source_excerpt": "G HUMAN CAPITAL 26.6% WOMEN IN WORKFORCE 1.36 crore+ LEARNING HOURS 2,11,178 TOTAL EMPLOYEES A BRAND BUILT ON TRUST AND TRANSPARENCY $47.51 billion* BRAND VALUATION 82nd percentilee S&P CORPORATE SUSTAINABILITY ASSESSMENT 70 BOTTOM UP NPS SCORE We empower one of",
+    "source_pdf": "HDFC_Bank_IR26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What percentage of all HDFC Bank financial transactions were digital in FY2025–26 highlights?",
+    "ground_truth": "98%",
+    "company": "HDFC Bank",
+    "page": [
+      8
+    ],
+    "key_phrase": "98%",
+    "difficulty": "medium",
+    "topic": "digital",
+    "source_excerpt": "stakeholders and ensures transparency. OUR EDGE LEADING A DIGITAL-FIRST ERA 98% OF ALL FINANCIAL TRANSACTIONS ARE DIGITAL, ONE OF THE HIGHEST GLOBALLY 4.9 crore+ MONTHLY ENGAGEMENTS ON HDFC BANK ONE PLATFORM 99% PERSONAL LOANS ORIGINATED DIGITALLY Cut",
+    "source_pdf": "HDFC_Bank_IR26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What cost-to-income ratio did HDFC Bank report for FY2025–26?",
+    "ground_truth": "38.0%",
+    "company": "HDFC Bank",
+    "page": [
+      58
+    ],
+    "key_phrase": "38.0%",
+    "difficulty": "hard",
+    "topic": "efficiency",
+    "source_excerpt": "4,671.30 crore y Return on Average Assets: 1.94% y Return on Equity: 14.3% y Cost-to-income ratio: 38.0% y Capital Adequacy Ratio:19.7% y Net NPA: 0.38% y Dividend Per Share: H15.50^ 4 5 HUMAN y Employee base: 2,11,178 y Employee expense Staff Cost: H26,050 crore y Le",
+    "source_pdf": "HDFC_Bank_IR26.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What was Maruti Suzuki's total vehicle sales volume for FY2025–26?",
+    "ground_truth": "2,422,713 vehicles",
+    "company": "Maruti Suzuki",
+    "page": [
+      10
+    ],
+    "key_phrase": "2,422,713",
+    "difficulty": "medium",
+    "topic": "sales",
+    "source_excerpt": "Y'23 FY'22 FY'26 Domestic Sales Volume (in units) FY'25 FY'24 FY'23 FY'22 FY'26 Total Sales Volume (in units) FY'26 FY'25 FY'24 FY'23 FY'22 2,422,713 2,234,266 2,135,323 1,966,164 1,652,653 MAR 2026 MAR 2025 MAR 2024 JULY 2021 JULY 2018 MAR 2011 APR 2005 MAR 1994 34 32",
+    "source_pdf": "MSIL_IR_2025-26_HR_updated_1.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What was Maruti Suzuki's domestic sales volume for FY2025–26?",
+    "ground_truth": "1,974,939 vehicles",
+    "company": "Maruti Suzuki",
+    "page": [
+      101
+    ],
+    "key_phrase": "1,974,939",
+    "difficulty": "medium",
+    "topic": "sales",
+    "source_excerpt": "ainst I 1,579,326 million in the previous year showing an increase of 18.82%. Sale of vehicles in the domestic market was 1,974,939 units as compared to 1,901,681 units in the previous year showing an increase of 3.85%. Total number of vehicles exported was 447,774 units as compared to 332,585",
+    "source_pdf": "MSIL_IR_2025-26_HR_updated_1.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What was Maruti Suzuki's export sales volume for FY2025–26?",
+    "ground_truth": "447,774 vehicles",
+    "company": "Maruti Suzuki",
+    "page": [
+      101
+    ],
+    "key_phrase": "447,774",
+    "difficulty": "medium",
+    "topic": "sales",
+    "source_excerpt": "compared to 1,901,681 units in the previous year showing an increase of 3.85%. Total number of vehicles exported was 447,774 units as compared to 332,585 units in the previous year showing an increase of 34.63%. Profit before tax (PBT) was I 188,629 million against I 194,127 million showi",
+    "source_pdf": "MSIL_IR_2025-26_HR_updated_1.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "How many CNG fuel vehicles did Maruti Suzuki sell in FY2025–26?",
+    "ground_truth": "740,286 vehicles",
+    "company": "Maruti Suzuki",
+    "page": [
+      132
+    ],
+    "key_phrase": "740,286",
+    "difficulty": "medium",
+    "topic": "sales",
+    "source_excerpt": "maintained a leadership position with nearly 70% market share in this segment. Sales of CNG Fuel Vehicles (PV+LCV) (in units) 740,286 106,444 157,954 234,196 328,798 482,710 619,890 104,895 FY'26 FY'21 FY'20 FY'19 FY'22 FY'23 FY'24 FY'25 Management Discussion and Analysis 40 24 36 F",
+    "source_pdf": "MSIL_IR_2025-26_HR_updated_1.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What capacity had Maruti Suzuki's in-house solar power plants reached as reported for FY2025–26?",
+    "ground_truth": "79.1 MWp",
+    "company": "Maruti Suzuki",
+    "page": [
+      9
+    ],
+    "key_phrase": "79.1",
+    "difficulty": "medium",
+    "topic": "sustainability",
+    "source_excerpt": "ility, and India’s largest in-plant railway siding at the Manesar facility. • In-house solar power plant capacity increased to 79.1 MWp. • Scaling Up Capacity −Commenced commercial production at the new greenfield facility in Kharkhoda −Expanded capacity at Hansalpur with the commenceme",
+    "source_pdf": "MSIL_IR_2025-26_HR_updated_1.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "How many vehicle service touchpoints did Maruti Suzuki show in its FY2025–26 annual report?",
+    "ground_truth": "5,926 touchpoints",
+    "company": "Maruti Suzuki",
+    "page": [
+      10
+    ],
+    "key_phrase": "5,926",
+    "difficulty": "medium",
+    "topic": "operations",
+    "source_excerpt": "26 16 17 Sales Channels in India Production Capacity Service Channels in India 5,926 Touchpoints 2,959 Cities 806 Vehicles deployed for quick response 594 Mobile workshops The Company has an extensive network across the country for vehicle servicing and repai",
+    "source_pdf": "MSIL_IR_2025-26_HR_updated_1.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What operating cash flow did Maruti Suzuki report for FY2025–26 in its five-year performance summary?",
+    "ground_truth": "₹190,631 million",
+    "company": "Maruti Suzuki",
+    "page": [
+      33
+    ],
+    "key_phrase": "190,631",
+    "difficulty": "hard",
+    "topic": "cash_flow",
+    "source_excerpt": ",999 177,624 285,234 389,112 Total Assets 831,787 1,102,848 1,291,328 1,467,422 Operating Cash Flow 92,280 151,670 161,314 190,631 5-Year Performance Summary Financial Statements Statutory Reports ESG Performance Value Creation Approach Company Overview",
+    "source_pdf": "MSIL_IR_2025-26_HR_updated_1.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What total assets did Maruti Suzuki report for FY2025–26 in its five-year performance summary?",
+    "ground_truth": "₹1,467,422 million",
+    "company": "Maruti Suzuki",
+    "page": [
+      33
+    ],
+    "key_phrase": "1,467,422",
+    "difficulty": "hard",
+    "topic": "balance_sheet",
+    "source_excerpt": ",788 925,224 1,006,094 1,078,310 Current Assets 115,999 177,624 285,234 389,112 Total Assets 831,787 1,102,848 1,291,328 1,467,422 Operating Cash Flow 92,280 151,670 161,314 190,631 5-Year Performance Summary Financial Statements Statutory Reports ESG Performance Value Cr",
+    "source_pdf": "MSIL_IR_2025-26_HR_updated_1.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "What material cost percentage of net sales did Maruti Suzuki report for FY2025–26?",
+    "ground_truth": "75.9%",
+    "company": "Maruti Suzuki",
+    "page": [
+      147
+    ],
+    "key_phrase": "75.9%",
+    "difficulty": "hard",
+    "topic": "efficiency",
+    "source_excerpt": "os (As a Percentage of Net Sales) Parameters FY’26 FY’25 (Restated) Change (%) Material cost 75.9% 73.8% 2.1 Employee benefit expenses 5.2% 4.8% 0.4 Depreciation and amortisation 3.9% 3.9% 0.0 Other expenses 11.8% 12.8% (1) Profit before tax 10.8% 13.4% (2.6) Profit after",
+    "source_pdf": "MSIL_IR_2025-26_HR_updated_1.pdf",
+    "source_page_basis": "1-based PDF page number"
+  },
+  {
+    "question": "How many vehicles did Maruti Suzuki export to South Africa in FY2025–26?",
+    "ground_truth": "117,648 vehicles",
+    "company": "Maruti Suzuki",
+    "page": [
+      11
+    ],
+    "key_phrase": "117,648",
+    "difficulty": "medium",
+    "topic": "exports",
+    "source_excerpt": "rt Models Exports to nearly 120 countries 117,648 60,762 20,949 35,079 24,192 South Africa Japan Chile Saudi Arabia EU Region Top five export destinations Sales Volume (in units) India’s Largest Exporter of Passenger Vehicles with a Share of Nearly 50% in FY 2025-26 No",
+    "source_pdf": "MSIL_IR_2025-26_HR_updated_1.pdf",
+    "source_page_basis": "1-based PDF page number"
+  }
+]

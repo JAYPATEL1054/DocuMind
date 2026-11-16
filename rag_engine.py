@@ -109,7 +109,19 @@ load_dotenv()
 groq_client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 model = SentenceTransformer("BAAI/bge-small-en-v1.5")
 chroma_client = chromadb.PersistentClient(path="chroma_db")
-collection = chroma_client.get_or_create_collection(name="financial_documents")
+
+collection_name = os.getenv(
+    "DOCUMIND_COLLECTION",
+    "financial_documents"
+)
+
+if collection_name not in {
+    "financial_documents",
+    "financial_documents_candidate",
+}:
+    raise ValueError(f"Unsupported collection: {collection_name}")
+
+collection = chroma_client.get_collection(name=collection_name)
 
 
 def tokenize(text):
