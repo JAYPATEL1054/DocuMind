@@ -95,6 +95,7 @@ REVENUE_CONCEPT_PHRASES = [
     "revenue from operations",
 ]
 CALCULATOR_QUERY = "revenue from operations total income FY2026"
+CALCULATOR_ENABLED = False
 
 N_TOTAL = 12
 N_KEYWORD = 8
@@ -287,9 +288,16 @@ def asks_only_fy2026(question):
 def get_answer(question):
     mentioned_companies = find_mentioned_companies(question, company_aliases)
 
+    if len(mentioned_companies) >= 2 and "revenue" in question.lower() and not CALCULATOR_ENABLED:
+        return (
+            "A reliable cross-company revenue comparison is not available yet. "
+            "The fiscal year, reporting basis, metric definition, and units "
+            "must be verified against the source annual reports."
+        )
+
     calculator_result = None
 
-    if len(mentioned_companies) >= 2 and "revenue" in question.lower() and asks_only_fy2026(question):
+    if CALCULATOR_ENABLED and len(mentioned_companies) >= 2 and "revenue" in question.lower() and asks_only_fy2026(question):
         company_numbers = {}
         calculator_query_embedding = model.encode(CALCULATOR_QUERY)
 
