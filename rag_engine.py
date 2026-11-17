@@ -98,7 +98,7 @@ CALCULATOR_QUERY = "revenue from operations total income FY2026"
 CALCULATOR_ENABLED = False
 
 N_TOTAL = 12
-N_KEYWORD = 8
+N_KEYWORD = 16
 
 
 load_dotenv()
