@@ -285,15 +285,18 @@ def asks_only_fy2026(question):
     )
 
 
-def get_answer(question):
+def get_answer(question, include_sources=False):
     mentioned_companies = find_mentioned_companies(question, company_aliases)
 
     if len(mentioned_companies) >= 2 and "revenue" in question.lower() and not CALCULATOR_ENABLED:
-        return (
+        message = (
             "A reliable cross-company revenue comparison is not available yet. "
             "The fiscal year, reporting basis, metric definition, and units "
             "must be verified against the source annual reports."
         )
+        if include_sources:
+            return {"answer": message, "retrieved_sources": []}
+        return message
 
     calculator_result = None
 
@@ -349,4 +352,21 @@ Question: {question}"""
         ]
     )
 
-    return response.choices[0].message.content
+    answer = response.choices[0].message.content
+
+    if not include_sources:
+        return answer
+
+    sources = []
+    seen = set()
+
+    for meta in pages:
+        company = meta.get("company")
+        page = meta.get("page")
+        key = (company, page)
+
+        if page is not None and key not in seen:
+            seen.add(key)
+            sources.append({"company": company, "page": page})
+
+    return {"answer": answer, "retrieved_sources": sources}
