@@ -9,3 +9,4 @@ test_*.py
 chunk_text.py
 extract_pdf.py
 answer.py
+chroma_db/
