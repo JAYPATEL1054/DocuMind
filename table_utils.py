@@ -194,7 +194,7 @@ def clean_note_row(line, header):
 
     has_note_column = bool(
         re.search(
-            r"\bNote\b",
+            r"\bNotes?\b",
             header,
             re.IGNORECASE
         )
@@ -329,6 +329,13 @@ def build_table_sentences(text, page_number, note_ids=None):
 
             if index + 1 < len(lines):
                 table_header += " " + lines[index + 1]
+
+            header_years_found = YEAR.findall(table_header)
+            if len(header_years_found) == 2:
+                years = [
+                    "FY" + (y if len(y) == 4 else "20" + y)
+                    for y in header_years_found
+                ]
 
             continue
 
